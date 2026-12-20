@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,follow">
+  <link rel="canonical" href="https://brassglidergames.com/stone-to-sky/">
+  <title>Stone to Sky · Brass Glider Games</title>
+  <script>
+    const requested = location.hash.slice(1).toLowerCase();
+    const russian = requested === 'ru' || (requested !== 'en' && /^ru(-|$)/i.test(navigator.language));
+    location.replace(russian ? '/stone-to-sky/ru/' : '/stone-to-sky/');
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=/stone-to-sky/"></noscript>
+</head>
+<body>
+  <p><a href="/stone-to-sky/">Stone to Sky in English</a> · <a lang="ru" href="/stone-to-sky/ru/">Stone to Sky на русском</a></p>
+</body>
+</html>
