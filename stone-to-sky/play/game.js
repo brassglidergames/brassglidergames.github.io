@@ -351,7 +351,8 @@
 
   function spawn() {
     var ax = floors.length % 2 === 0 ? 'x' : 'z', E = ROUTE[curEra()];
-    var m = mover = { axis: ax, u: -RANGE, dir: 1, w: top.w, d: top.d, speed: speedAt(placed), mech: mechAt(placed), age: 0 };
+    var far = placed < 2 ? 1.8 : RANGE;   // первые два блока ходят близко: случайный первый тап не должен кончать игру
+    var m = mover = { axis: ax, range: far, u: -far, dir: 1, w: top.w, d: top.d, speed: speedAt(placed), mech: mechAt(placed), age: 0 };
     m.r = DAILY ? rng(day * 7919 + placed * 104729 + 7) : Math.random;
     swayTo = m.mech === 'sway' ? SWAY_AMP : 0;
     if (!m.mech) { plan.was = ''; return; }
@@ -517,9 +518,9 @@
     }
     if (m.mech === 'print' && m.k < 1) { m.k = Math.min(1, m.k + m.rate * dt); printSize(m); }
     m.u += m.dir * m.speed * k * dt;
-    if (m.u > RANGE || m.u < -RANGE) {
+    if (m.u > m.range || m.u < -m.range) {
       var d0 = m.dir;
-      m.dir = m.u > 0 ? -1 : 1; m.u = m.u > 0 ? RANGE : -RANGE;
+      m.dir = m.u > 0 ? -1 : 1; m.u = m.u > 0 ? m.range : -m.range;
       if (m.mech === 'minuet' && m.dir !== d0) minuetSync(m);
     }
   }
