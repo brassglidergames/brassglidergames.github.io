@@ -52,6 +52,9 @@ h3 { font-size: 1.2rem; margin: 0 0 .4rem; }
 .lead { margin: 0 0 1.3rem; max-width: 34rem; color: #d9e6e3; }
 .badge { display: inline-block; line-height: 0; border-radius: .6rem; }
 .badge img { height: 4.6rem; width: auto; margin: -.75rem -.6rem; }
+.play-web { display: inline-block; vertical-align: top; margin: .2rem 0 .2rem .8rem; padding: .62rem 1.2rem; border: 1.5px solid var(--lime); border-radius: 2rem; color: var(--lime); text-decoration: none; font-weight: 650; }
+.play-web:hover { background: var(--lime); color: var(--ink); }
+@media (max-width: 30rem) { .play-web { display: block; width: max-content; margin: .9rem 0 .2rem; } }
 .soon { display: inline-block; margin: .2rem 0 .4rem; padding: .7rem 1.3rem; border-radius: 2rem; background: var(--lime); color: var(--ink); font-weight: 650; }
 .soon-text { color: var(--muted); }
 .chips { display: flex; flex-wrap: wrap; gap: .45rem; padding: 0; margin: 1.2rem 0 0; list-style: none; }

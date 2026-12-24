@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tower of the Day: play Stone to Sky in your browser · Brass Glider Games</title>
+  <meta name="description" content="One tower a day, the same for everyone. Build as high as you can, then challenge a friend. Runs in your browser. The full game is free on Google Play.">
+  <meta name="theme-color" content="#07232a">
+  <link rel="canonical" href="https://brassglidergames.com/stone-to-sky/play/">
+  <link rel="alternate" hreflang="en" href="https://brassglidergames.com/stone-to-sky/play/">
+  <link rel="alternate" hreflang="ru" href="https://brassglidergames.com/stone-to-sky/play/ru/">
+  <link rel="alternate" hreflang="x-default" href="https://brassglidergames.com/stone-to-sky/play/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Brass Glider Games">
+  <meta property="og:title" content="Tower of the Day: play Stone to Sky in your browser">
+  <meta property="og:description" content="One tower a day, the same for everyone. Build as high as you can, then challenge a friend. Runs in your browser. The full game is free on Google Play.">
+  <meta property="og:url" content="https://brassglidergames.com/stone-to-sky/play/">
+  <meta property="og:image" content="https://brassglidergames.com/stone-to-sky/img/feature-graphic.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="../img/icon-192.png">
+  <link rel="preload" href="./fonts/AlegreyaSC-ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="./game.css">
+</head>
+<body>
+<header class="shell bar">
+  <a class="studio" href="/"><img src="../privacy/brass-glider.svg" width="32" height="32" alt="">Brass Glider Games</a>
+  <nav class="languages" aria-label="Language">
+    <a lang="en" hreflang="en" href="./" aria-current="page">English</a>
+    <a lang="ru" hreflang="ru" href="./ru/">Русский</a>
+  </nav>
+</header>
+
+<main class="shell play">
+  <div class="stage" id="stage" data-base="./">
+    <canvas id="g" aria-hidden="true"></canvas>
+    <canvas id="h" role="img" aria-label="Stone to Sky, Tower of the Day: tap to drop the block onto the tower"></canvas>
+    <div class="wait" aria-hidden="true"></div>
+    <div class="score" aria-hidden="true"><b id="floors">0</b><span id="points"></span></div>
+    <div class="plate" id="plate" aria-hidden="true"><b id="p-title"></b><span id="p-name"></span><p id="p-hint"></p></div>
+    <div class="tools">
+      <a class="full" href="https://play.google.com/store/apps/details?id=com.brassglider.stonetosky&amp;referrer=utm_source%3Dwebsite%26utm_campaign%3Dweb_game">Full game</a>
+      <button class="icon" id="mute" type="button" aria-label="Sound" aria-pressed="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path class="on" d="M15 9.5a4 4 0 0 1 0 5M17.8 7a8 8 0 0 1 0 10"/><path class="off" d="m16 9.5 5 5m0-5-5 5"/></svg>
+      </button>
+    </div>
+    <section class="end" id="end" aria-live="polite">
+      <div class="end-card">
+        <p class="end-title" id="end-title"></p>
+        <p class="end-floors" id="end-floors"></p>
+        <p class="end-best" id="end-best"></p>
+        <p class="end-more" id="end-more"></p>
+        <a class="badge" href="https://play.google.com/store/apps/details?id=com.brassglider.stonetosky&amp;referrer=utm_source%3Dwebsite%26utm_campaign%3Dweb_game"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" width="646" height="250" alt="Get it on Google Play"></a>
+        <div class="end-row">
+          <button type="button" id="again">Play again</button>
+          <button type="button" id="share">Share</button>
+        </div>
+        <a class="mode" id="mode" href="./"></a>
+      </div>
+    </section>
+  </div>
+
+  <div class="about">
+    <img class="logo" src="./img/wordmark.webp" width="600" height="292" alt="Stone to Sky">
+    <h1>Tower of the Day</h1>
+    <p>There's a new tower every day, and it's the same for everyone. Drop each block onto the one below. Whatever hangs over the edge breaks off, so your next block gets narrower. One miss ends the tower, but you can start again as often as you like.</p>
+    <p>Happy with your height? Press “Challenge a friend”. Your friend gets the same tower and sees how many floors to beat.</p>
+    <p>The full Android game is free. It has 48 eras, 48 wonders of the world to build, and it plays offline. Its Tower of the Day also has bonus floors, special blocks and a leaderboard, so scores from the browser don't count there.</p>
+    <a class="badge" href="https://play.google.com/store/apps/details?id=com.brassglider.stonetosky&amp;referrer=utm_source%3Dwebsite%26utm_campaign%3Dweb_game_page"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" width="646" height="250" alt="Get it on Google Play"></a>
+    <p class="small pc">On a computer? Google Play can send the game to your phone.</p>
+    <p class="small"><a class="mode" href="./"></a></p>
+    <footer>
+      <nav aria-label="Footer">
+        <a href="../">About the game</a>
+        <a href="../privacy/">Privacy Policy</a>
+      </nav>
+      Google Play and the Google Play logo are trademarks of Google LLC.
+    </footer>
+  </div>
+</main>
+<script src="./game.js"></script>
+</body>
+</html>

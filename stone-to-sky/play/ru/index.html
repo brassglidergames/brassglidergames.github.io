@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Башня дня: играть в Stone to Sky в браузере · Brass Glider Games</title>
+  <meta name="description" content="Каждый день новая башня, одна на всех. Построй как можно выше и брось вызов другу. Прямо в браузере. Полная игра бесплатная в Google Play.">
+  <meta name="theme-color" content="#07232a">
+  <link rel="canonical" href="https://brassglidergames.com/stone-to-sky/play/ru/">
+  <link rel="alternate" hreflang="en" href="https://brassglidergames.com/stone-to-sky/play/">
+  <link rel="alternate" hreflang="ru" href="https://brassglidergames.com/stone-to-sky/play/ru/">
+  <link rel="alternate" hreflang="x-default" href="https://brassglidergames.com/stone-to-sky/play/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Brass Glider Games">
+  <meta property="og:title" content="Башня дня: сыграй в Stone to Sky в браузере">
+  <meta property="og:description" content="Каждый день новая башня, одна на всех. Построй как можно выше и брось вызов другу. Прямо в браузере. Полная игра бесплатная в Google Play.">
+  <meta property="og:url" content="https://brassglidergames.com/stone-to-sky/play/ru/">
+  <meta property="og:image" content="https://brassglidergames.com/stone-to-sky/img/feature-graphic.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="../../img/icon-192.png">
+  <link rel="preload" href="../fonts/AlegreyaSC-ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../game.css">
+</head>
+<body>
+<header class="shell bar">
+  <a class="studio" href="/"><img src="../../privacy/brass-glider.svg" width="32" height="32" alt="">Brass Glider Games</a>
+  <nav class="languages" aria-label="Язык">
+    <a lang="en" hreflang="en" href="../">English</a>
+    <a lang="ru" hreflang="ru" href="./" aria-current="page">Русский</a>
+  </nav>
+</header>
+
+<main class="shell play">
+  <div class="stage" id="stage" data-base="../">
+    <canvas id="g" aria-hidden="true"></canvas>
+    <canvas id="h" role="img" aria-label="Stone to Sky, «Башня дня»: коснись, чтобы бросить блок на башню"></canvas>
+    <div class="wait" aria-hidden="true"></div>
+    <div class="score" aria-hidden="true"><b id="floors">0</b><span id="points"></span></div>
+    <div class="plate" id="plate" aria-hidden="true"><b id="p-title"></b><span id="p-name"></span><p id="p-hint"></p></div>
+    <div class="tools">
+      <a class="full" href="https://play.google.com/store/apps/details?id=com.brassglider.stonetosky&amp;referrer=utm_source%3Dwebsite%26utm_campaign%3Dweb_game_ru">Полная игра</a>
+      <button class="icon" id="mute" type="button" aria-label="Звук" aria-pressed="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path class="on" d="M15 9.5a4 4 0 0 1 0 5M17.8 7a8 8 0 0 1 0 10"/><path class="off" d="m16 9.5 5 5m0-5-5 5"/></svg>
+      </button>
+    </div>
+    <section class="end" id="end" aria-live="polite">
+      <div class="end-card">
+        <p class="end-title" id="end-title"></p>
+        <p class="end-floors" id="end-floors"></p>
+        <p class="end-best" id="end-best"></p>
+        <p class="end-more" id="end-more"></p>
+        <a class="badge" href="https://play.google.com/store/apps/details?id=com.brassglider.stonetosky&amp;referrer=utm_source%3Dwebsite%26utm_campaign%3Dweb_game_ru"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/ru_badge_web_generic.png" width="646" height="250" alt="Доступно в Google Play"></a>
+        <div class="end-row">
+          <button type="button" id="again">Ещё раз</button>
+          <button type="button" id="share">Поделиться</button>
+        </div>
+        <a class="mode" id="mode" href="./"></a>
+      </div>
+    </section>
+  </div>
+
+  <div class="about">
+    <img class="logo" src="../img/wordmark.webp" width="600" height="292" alt="Stone to Sky">
+    <h1>Башня дня</h1>
+    <p>Каждый день башня новая и одна на всех. Бросай блоки точно друг на друга: всё, что свисает за край, откалывается, и следующий блок становится уже. Промах заканчивает башню, но попыток сколько угодно.</p>
+    <p>Нравится высота? Нажми «Бросить вызов»: друг откроет эту же башню и увидит, сколько этажей надо побить.</p>
+    <p>Полная игра для Android бесплатная: 48 эпох, 48 чудес света, интернет не нужен. В её «Башне дня» есть ещё бонусные этажи, особые блоки и таблица рекордов, поэтому результаты из браузера туда не идут.</p>
+    <a class="badge" href="https://play.google.com/store/apps/details?id=com.brassglider.stonetosky&amp;referrer=utm_source%3Dwebsite%26utm_campaign%3Dweb_game_page_ru"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/ru_badge_web_generic.png" width="646" height="250" alt="Доступно в Google Play"></a>
+    <p class="small pc">Играешь с компьютера? Google Play может отправить игру на телефон.</p>
+    <p class="small"><a class="mode" href="./"></a></p>
+    <footer>
+      <nav aria-label="Внизу страницы">
+        <a href="../../ru/">Об игре</a>
+        <a href="../../privacy/ru/">Политика конфиденциальности</a>
+      </nav>
+      Google Play and the Google Play logo are trademarks of Google LLC.
+    </footer>
+  </div>
+</main>
+<script src="../game.js"></script>
+</body>
+</html>

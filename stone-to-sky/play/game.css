@@ -1,0 +1,104 @@
+@font-face { font-family: "Alegreya SC"; font-weight: 800; font-display: swap; src: url("fonts/AlegreyaSC-ExtraBold.ttf") format("truetype"); }
+:root {
+  color-scheme: dark;
+  --ink: #07232a; --ivory: #fff3dd; --lime: #f3d6a5; --soft: #d9e6e3; --line: #24525a;
+  --gold: #f2b632; --gold-edge: #7a4a12; --card: #f7ecd4; --card-ink: #3d2a17;
+  font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; }
+body { background: radial-gradient(ellipse at 50% 30%, #11414a 0%, #0b313a 45%, var(--ink) 85%) fixed; color: var(--ivory); line-height: 1.55; min-height: 100vh; }
+a { color: var(--lime); text-underline-offset: .19em; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: .4rem; }
+img { max-width: 100%; }
+.shell { width: min(66rem, calc(100% - 3rem)); margin-inline: auto; }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.6rem; }
+.studio { display: flex; align-items: center; gap: .6rem; font-weight: 650; color: var(--ivory); text-decoration: none; }
+.studio:hover { text-decoration: underline; }
+.languages { display: flex; gap: .3rem; }
+.languages a { padding: .35rem .7rem; color: var(--ivory); font-size: .9rem; text-decoration: none; border-radius: 2rem; }
+.languages a[aria-current] { background: #254950; }
+
+.play { display: grid; grid-template-columns: auto minmax(0, 27rem); gap: clamp(2rem, 6vw, 5rem); align-items: start; justify-content: center; padding-block: .6rem 2rem; }
+
+/* Поле игры */
+.stage { position: relative; height: min(calc(100vh - 6rem), 50rem); min-height: 27rem; aspect-ratio: 9 / 16; border-radius: 1.3rem; overflow: hidden;
+  background: #1b1a22; box-shadow: 0 1.2rem 3rem rgba(0, 0, 0, .45), 0 0 0 1px var(--line); user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+#h { cursor: pointer; }
+.stage .wait { position: absolute; inset: 0; margin: auto; width: 2.6rem; height: 2.6rem; border-radius: 50%; border: 4px solid rgba(255, 243, 221, .2); border-top-color: var(--gold); animation: spin 1s linear infinite; }
+.stage.ready .wait, .stage.ended .wait { display: none; }
+@keyframes spin { to { transform: rotate(1turn); } }
+
+.tools { position: absolute; top: .9rem; right: .9rem; display: flex; gap: .5rem; align-items: center; }
+.ended .tools .full, .ended .score, .stage:not(.ready) .score { display: none; }
+.score { position: absolute; top: .7rem; left: 1.1rem; font-family: "Alegreya SC", Georgia, serif; font-weight: 800; font-variant-numeric: lining-nums; line-height: 1; color: #fff; pointer-events: none;
+  text-shadow: 0 0 .25rem rgba(20, 14, 30, .75), 0 .1rem .3rem rgba(20, 14, 30, .6); }
+.score b { display: block; font-size: 3rem; }
+.score span { font-size: .95rem; }
+/* Табличка в кадре: день или эпоха, название механики, когда жать */
+.plate { position: absolute; top: max(5.4rem, 15.5%); left: 0; right: 0; padding: 0 1rem; text-align: center; font-family: "Alegreya SC", Georgia, serif; font-weight: 800; font-variant-numeric: lining-nums; line-height: 1.15; color: #fff; pointer-events: none; opacity: 0; transition: opacity .22s; }
+.plate.on { opacity: 1; }
+.plate b, .plate span, .plate p { text-wrap: balance; }
+.plate b { display: inline-block; padding: .3rem .95rem .4rem; border-radius: .4rem; background: rgba(245, 234, 210, .94); border: 1.5px solid #8a6a3c; color: #4a3420; font-size: 1.05rem; }
+.plate span { display: block; margin-top: .3rem; font-size: 1.6rem; color: #ffd35a; }
+.plate p { margin: .15rem auto 0; max-width: 21rem; font-size: 1.12rem; }
+.plate span, .plate p { text-shadow: 0 0 .2rem rgba(40, 22, 8, .95), 0 0 .5rem rgba(40, 22, 8, .7), 0 .12rem .2rem rgba(40, 22, 8, .8); }
+.plate b:empty, .plate span:empty, .plate p:empty { display: none; }
+.ended .plate { display: none; }
+.full { font: 800 1rem/1 "Alegreya SC", Georgia, serif; color: #3a2208; background: var(--gold); border: 2px solid var(--gold-edge); border-radius: 2rem; padding: .62rem .95rem .7rem; text-decoration: none; }
+.icon { width: 2.6rem; height: 2.6rem; padding: .55rem; border-radius: 50%; border: 0; background: rgba(20, 14, 30, .5); color: #fff; cursor: pointer; }
+.icon svg { display: block; width: 100%; height: 100%; }
+.icon[aria-pressed="true"] .off, .icon[aria-pressed="false"] .on { display: none; }
+
+/* Карточка финала */
+.end { position: absolute; inset: auto 0 0; padding: 1rem; display: none; }
+.end.on { display: block; animation: rise .45s cubic-bezier(.2, .8, .3, 1) both; }
+@keyframes rise { from { transform: translateY(2.5rem); opacity: 0; pointer-events: none; } to { transform: none; opacity: 1; } }
+.end-card { background: var(--card); color: var(--card-ink); border: 2px solid #b98f55; border-radius: 1.1rem; padding: 1rem 1.1rem 1.1rem; text-align: center; box-shadow: 0 1rem 2.4rem rgba(0, 0, 0, .45); }
+.end-title { font: 800 1.15rem/1.2 "Alegreya SC", Georgia, serif; margin: 0; }
+.end-floors { font: 800 2.3rem/1.1 "Alegreya SC", Georgia, serif; margin: .1rem 0 0; color: #9a4f10; font-variant-numeric: lining-nums; }
+.end-best { font-size: .88rem; margin: .1rem 0 0; }
+.end-best:empty { display: none; }
+.end-more { font-size: .98rem; line-height: 1.4; margin: .6rem auto .1rem; max-width: 19rem; text-wrap: balance; }
+.badge { display: inline-block; line-height: 0; border-radius: .6rem; }
+.badge img { height: 4.6rem; width: auto; margin: -.55rem -.6rem; }
+.end-row { display: flex; gap: .6rem; margin-top: .7rem; }
+.end-row button { flex: 1; font: 650 .95rem/1.2 inherit; font-family: inherit; min-height: 2.8rem; padding: .5rem .6rem; border-radius: .7rem; border: 1.5px solid #b98f55; background: #fffaf0; color: var(--card-ink); cursor: pointer; }
+.end-row button:hover { background: #fff; }
+.end-card .mode { display: inline-block; margin-top: .6rem; font-size: .88rem; color: #7a4a12; }
+
+/* Текст рядом */
+.about .logo { display: block; width: min(100%, 14.5rem); height: auto; margin: 0 0 .5rem -.3rem; }
+.about h1 { font: 500 clamp(1.7rem, 3vw, 2.4rem)/1.18 Georgia, "Times New Roman", serif; margin: 0 0 .7rem; color: var(--lime); }
+.about p { margin: 0 0 1rem; color: var(--soft); }
+.about .badge { margin: .1rem 0 .9rem; }
+.about .badge img { margin-left: 0; }
+.small { font-size: .9rem; }
+footer { font-size: .85rem; color: #a9c2bf; padding-block: 0 1.4rem; }
+footer nav { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; margin-bottom: .4rem; }
+
+/* Телефон: игра на весь экран, остальное ниже */
+@media (max-width: 52rem) {
+  .bar { display: none; }
+  .play { display: block; width: 100%; padding: 0; }
+  .stage { width: 100%; height: 100vh; height: 100dvh; min-height: 0; aspect-ratio: auto; border-radius: 0; box-shadow: none; }
+  .end { padding: .8rem .8rem max(.8rem, env(safe-area-inset-bottom)); }
+  .end-card { max-width: 26rem; margin-inline: auto; }
+  .about { width: calc(100% - 2.25rem); margin: 2rem auto; }
+  .pc { display: none; }
+}
+/* Телефон лежит на боку: карточка сбоку, не поверх башни */
+@media (max-height: 30rem) {
+  .end { inset: 0 0 0 auto; width: min(24rem, 60%); display: none; align-items: center; }
+  .end.on { display: flex; }
+  .end-card { width: 100%; padding: .6rem .9rem .7rem; }
+  .end-floors { font-size: 1.7rem; }
+  .end-more { display: none; }
+  .plate { top: 4.6rem; right: auto; width: 38%; text-align: left; padding-left: 1.1rem; }
+  .plate b { font-size: .9rem; }
+  .plate span { font-size: 1.25rem; }
+  .plate p { margin-left: 0; font-size: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) { .end.on, .stage .wait { animation-duration: .01s; } }
