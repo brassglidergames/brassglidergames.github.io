@@ -534,7 +534,7 @@
       musicOn = true;
       var E = ROUTE[0]; loadSound('music_' + E.id, function () { play('music_' + E.id, 1, 0.3, E.len); });
     }
-    if (tFirst < 0) tFirst = time;
+    if (tFirst < 0) { tFirst = time; stat('game-start'); }
     hintSeen = true;
     if (mover.mech === 'anti') { mover.fl = { t: 0, u: mover.u }; play('swoosh', 1.35, 0.6); return; }
     drop();
@@ -623,7 +623,7 @@
     yaw += (yawTo - yaw) * Math.min(1, dt * 4);
     camY += (camTo - camY) * Math.min(1, dt * 3);
     bgMix = Math.min(1, bgMix + dt * 1.4);
-    if (phase === 'fall' && time >= endT) { phase = 'end'; showEnd(); }
+    if (phase === 'fall' && time >= endT) { phase = 'end'; showEnd(); stat('game-end'); }
     if (phase === 'end') back += (1 - back) * Math.min(1, dt * 2.2);   // в финале камера отъезжает, чтобы показать всю башню
   }
 
@@ -818,6 +818,9 @@
     return placed > was && was > 0;
   }
 
+  // Событие для счётчика сайта (stats.js). Нет счётчика или он заблокирован: игра этого не замечает.
+  function stat(name) { try { window.goatcounter.count({ path: name, title: name, event: true }); } catch (e) {} }
+
   // ---------- финал: карточка в разметке, башня за ней остаётся ----------
   var end = $('end');
   function showEnd() {
@@ -841,7 +844,7 @@
     if (DAILY && !wantDay && dayNow() !== today) { location.reload(); return; }   // за полночь открываем новую башню
     end.classList.remove('on'); stage.classList.remove('ended');
     if (document.activeElement) document.activeElement.blur();
-    shown = ''; loadBest(); wake(); reset();
+    shown = ''; loadBest(); wake(); reset(); stat('game-again');
   }
   function fallback() {   // нет WebGL: сразу карточка со ссылкой на игру
     gl = null; phase = 'end';
@@ -853,6 +856,7 @@
   $('again').addEventListener('click', restart);
   $('share').textContent = DAILY ? T.dare : T.share;
   $('share').addEventListener('click', function () {
+    stat('game-challenge');
     var b = this, n = DAILY ? bestToday : placed, url = location.origin + location.pathname;
     url += DAILY ? '?d=' + dayNo + '&beat=' + n + '&from=dare' : '?mode=eras&from=dare';
     var t = (DAILY ? T.shareDaily.replace('%d', dayNo).replace('%e', ROUTE[0].name) : T.shareEras).replace('%s', T.floors(n));
